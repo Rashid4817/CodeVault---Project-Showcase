@@ -304,6 +304,62 @@ const galleryImages = [
   }
 ];
 
+// --- NEW FEATURED PROJECT DATA (FIXED) ---
+const featuredProjectImages = [
+  {
+    id: 101,
+    title: "Featured Project Showcase - View 1",
+    // FIX: Changed from "1.jpg" to "/1.jpg" to resolve path issues in local development.
+    src: "/1.jpg", 
+    alt: "Featured project image 1",
+    category: "featured"
+  },
+  {
+    id: 102,
+    title: "Featured Project Showcase - View 2",
+    // FIX: Changed from "2.jpg" to "/2.jpg"
+    src: "/2.jpg", 
+    alt: "Featured project image 2",
+    category: "featured"
+  },
+  {
+    id: 103,
+    title: "Featured Project Showcase - View 3",
+    // FIX: Changed from "3.jpg" to "/3.jpg"
+    src: "/3.jpg", 
+    alt: "Featured project image 3",
+    category: "featured"
+  },
+  {
+    id: 104,
+    title: "Featured Project Showcase - View 4",
+    // FIX: Changed from "4.jpg" to "/4.jpg"
+    src: "/4.jpg", 
+    alt: "Featured project image 4",
+    category: "featured"
+  },
+];
+// ---------------------------------
+
+// Group images by project category
+const galleryByProject = {
+  // Add the new featured project first
+  featured: featuredProjectImages,
+  dental: galleryImages.filter(img => img.category === 'dental').slice(0, 4),
+  coffee: galleryImages.filter(img => img.category === 'coffee').slice(0, 5),
+  salon: galleryImages.filter(img => img.category === 'salon').slice(0, 5),
+  gym: galleryImages.filter(img => img.category === 'gym').slice(0, 4)
+};
+
+// Slider states for each project
+const sliderStates = {
+  featured: 0, // Add state for new featured slider
+  dental: 0,
+  coffee: 0,
+  salon: 0,
+  gym: 0
+};
+
 // Render Projects
 function renderProjects() {
   const container = document.getElementById("projects-container");
@@ -318,66 +374,52 @@ function renderProjects() {
     projectCard.style.animationDelay = `${index * 0.1}s`;
 
     projectCard.innerHTML = `
-            <div class="relative h-56 overflow-hidden">
-                <img
-                    src="${project.image}"
-                    alt="${project.title}"
-                    class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-                    loading="lazy"
-                />
-                <div class="absolute inset-0 bg-gradient-to-br ${
-                  project.color
-                } opacity-30"></div>
-                <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full p-2 shadow-lg">
-                    <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                </div>
-            </div>
-            <div class="p-6">
-                <h4 class="text-xl font-bold text-gray-900 mb-2">${
-                  project.title
-                }</h4>
-                <p class="text-gray-600 text-sm mb-4 line-clamp-2">${
-                  project.description
-                }</p>
-                <div class="flex flex-wrap gap-2 mb-4">
-                    ${project.tags
-                      .map(
-                        (tag) => `
-                        <span class="px-3 py-1 bg-gradient-to-r ${project.color} text-white text-xs rounded-full font-medium">${tag}</span>
-                    `
-                      )
-                      .join("")}
-                </div>
-                <div class="flex items-center text-purple-600 font-semibold text-sm group">
-                    <span>Visit Project</span>
-                    <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                    </svg>
-                </div>
-            </div>
-        `;
+              <div class="relative h-56 overflow-hidden">
+                  <img
+                      src="${project.image}"
+                      alt="${project.title}"
+                      class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                      loading="lazy"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-br ${
+          project.color
+        } opacity-30"></div>
+                  <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full p-2 shadow-lg">
+                      <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                      </svg>
+                  </div>
+              </div>
+              <div class="p-6">
+                  <h4 class="text-xl font-bold text-gray-900 mb-2">${
+          project.title
+        }</h4>
+                  <p class="text-gray-600 text-sm mb-4 line-clamp-2">${
+          project.description
+        }</p>
+                  <div class="flex flex-wrap project-tags-container mb-4">
+                      ${project.tags
+          // UI FIX: Limit the number of tags rendered for visual space
+          .slice(0, 8) 
+          .map(
+              (tag) => `
+                          <span class="px-3 py-1 bg-gradient-to-r ${project.color} text-white text-xs rounded-full font-medium whitespace-nowrap">${tag}</span>
+                      `
+          )
+          .join("")}
+                  </div>
+                  <div class="flex items-center text-purple-600 font-semibold text-sm group">
+                      <span>Visit Project</span>
+                      <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                      </svg>
+                  </div>
+              </div>
+          `;
 
     container.appendChild(projectCard);
   });
 }
-
-// Group images by project category
-const galleryByProject = {
-  dental: galleryImages.filter(img => img.category === 'dental').slice(0, 4),
-  coffee: galleryImages.filter(img => img.category === 'coffee').slice(0, 5),
-  salon: galleryImages.filter(img => img.category === 'salon').slice(0, 5),
-  gym: galleryImages.filter(img => img.category === 'gym').slice(0, 4)
-};
-
-// Slider states for each project
-const sliderStates = {
-  dental: 0,
-  coffee: 0,
-  salon: 0,
-  gym: 0
-};
 
 // Render Gallery with individual sliders for each project
 function renderGallery() {
@@ -386,6 +428,7 @@ function renderGallery() {
 
   // Project titles
   const projectTitles = {
+    featured: 'Graphic design', // Title for the new slider
     dental: 'BrightSmile Dental Clinic',
     coffee: 'Brew Haven Coffee Shop',
     salon: 'Glamour Haven Beauty Salon',
@@ -400,14 +443,18 @@ function renderGallery() {
     // Slider container
     const sliderSection = document.createElement("div");
     sliderSection.className = "mb-16 fade-in";
-    sliderSection.style.animationDelay = `${index * 0.2}s`;
+    // Increase delay slightly for the first item (featured)
+    const delay = projectKey === 'featured' ? '0s' : `${index * 0.2}s`;
+    sliderSection.style.animationDelay = delay;
 
     // Project title
     const titleDiv = document.createElement("div");
     titleDiv.className = "mb-6";
+    // Adjust gradient for the new featured section title
+    const titleGradient = projectKey === 'featured' ? 'from-red-500 to-amber-500' : 'from-purple-600 to-blue-500';
     titleDiv.innerHTML = `
       <h4 class="text-2xl font-bold text-gray-900 mb-2">${projectTitles[projectKey]}</h4>
-      <div class="w-20 h-1 bg-gradient-to-r from-purple-600 to-blue-500 rounded-full"></div>
+      <div class="w-20 h-1 bg-gradient-to-r ${titleGradient} rounded-full"></div>
     `;
     sliderSection.appendChild(titleDiv);
 
@@ -432,10 +479,13 @@ function renderGallery() {
     const mainImage = document.createElement("img");
     mainImage.src = images[0].src;
     mainImage.alt = images[0].alt;
-    mainImage.className = "w-full h-full object-cover opacity-0 transition-opacity duration-500";
+    // UI FIX: Added 'transition-opacity' for smoother fades on rapid changes
+    mainImage.className = "w-full h-full object-cover opacity-0 transition-opacity duration-500"; 
     mainImage.onload = function() {
       loadingSpinner.classList.add('hidden');
       mainImage.classList.remove('opacity-0');
+      // UI FIX: Ensure class is added after load to enable transition
+      mainImage.classList.add('transition-opacity');
     };
     imageContainer.appendChild(mainImage);
 
